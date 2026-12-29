@@ -38,5 +38,8 @@
         "jest": "^29.7.0",
         "nodemon": "2.0.15",
         "supertest": "^6.3.3"
+    },
+    "allowScripts": {
+        "nodemon@2.0.15": true
     }
 }
