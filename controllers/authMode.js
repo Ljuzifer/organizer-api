@@ -1,5 +1,4 @@
 const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
 const User = require("../models/user");
 const gravatar = require("gravatar");
 const Jimp = require("jimp");
@@ -107,11 +106,21 @@ async function login(req, res) {
         throw HttpError(401, "Email or password are incorrect");
     }
 
-    const payload = {
-        id: user._id,
+    if (!JWT_SECRET_KEY) {
+        throw new Error("JWT_SECRET_KEY is not configured");
+    }
+
+    const { SignJWT } = await import("jose");
+    const secret = new TextEncoder().encode(JWT_SECRET_KEY);
+    const token = await new SignJWT({
+        id: String(user._id),
         name: user.name,
-    };
-    const token = jwt.sign(payload, JWT_SECRET_KEY, { expiresIn: "1w" });
+    })
+        .setProtectedHeader({ alg: "HS256" })
+        .setIssuedAt()
+        .setExpirationTime("1w")
+        .sign(secret);
+
     await User.findByIdAndUpdate(user._id, { token });
 
     res.json({
