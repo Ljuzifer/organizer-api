@@ -6,7 +6,11 @@ const {
     authentication,
     ownerChecker,
 } = require("../../middlewares");
-const { ValidationSchema, PatchSchema } = require("../../schemas/Validation");
+const {
+    ValidationSchema,
+    PatchSchema,
+    NoteSchema,
+} = require("../../schemas/Validation");
 
 const router = express.Router();
 const parseJSON = express.json();
@@ -46,6 +50,16 @@ router.patch(
     ownerChecker,
     validateMethod(ValidationSchema),
     mode.putItem
+);
+
+router.patch(
+    "/:contactId/note",
+    parseJSON,
+    authentication,
+    isValidId,
+    ownerChecker,
+    validateMethod(NoteSchema),
+    mode.patchContactNote
 );
 
 router.patch(

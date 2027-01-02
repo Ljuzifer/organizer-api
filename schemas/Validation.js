@@ -2,8 +2,9 @@ const Joi = require("joi");
 
 const ValidationSchema = Joi.object({
     name: Joi.string().required(),
-    email: Joi.string().email(),
+    email: Joi.string().email().allow(""),
     phone: Joi.string().required(),
+    avatarURL: Joi.string().uri().allow(""),
     // phone: Joi.alternatives()
     //     .try(
     //         Joi.string().pattern(/^\d{10}$/),
@@ -27,6 +28,10 @@ const ValidationSchema = Joi.object({
 
 const PatchSchema = Joi.object({
     favorite: Joi.boolean().required(),
+});
+
+const NoteSchema = Joi.object({
+    note: Joi.string().allow("").required(),
 });
 
 const RegisterSchema = Joi.object({
@@ -65,6 +70,7 @@ const CompletedSchema = Joi.object({
 module.exports = {
     ValidationSchema,
     PatchSchema,
+    NoteSchema,
     RegisterSchema,
     LoginSchema,
     SubscriptionSchema,

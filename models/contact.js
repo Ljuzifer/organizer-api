@@ -18,6 +18,11 @@ const contactSchema = new Schema(
         phone: {
             type: String,
         },
+        note: {
+            type: String,
+            default: "",
+            trim: true,
+        },
         favorite: {
             type: Boolean,
             default: false,
